@@ -1,0 +1,52 @@
+/* Blog do Krakuno — identidade definitiva de 11/12/2026: preto e branco, roxo #C25BFF só de assinatura. */
+@font-face { font-family: "Anton"; src: url("fontes/Anton-Regular.ttf") format("truetype"); font-display: swap; }
+:root { --roxo: #C25BFF; --cinza: #a8a8a8; --linha: #222; }
+* { box-sizing: border-box; }
+html { background: #000; }
+body { margin: 0; color: #fff; font: 18px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+a { color: #fff; text-decoration-color: var(--roxo); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: .3px; line-height: 1.15; }
+main { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+
+.previa { background: #fff; color: #000; text-align: center; font-weight: 700; padding: 6px; font-size: 14px; }
+.topo { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto; padding: 16px 20px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Anton", Impact, sans-serif; font-size: 26px; }
+.marca img { border-radius: 50%; }
+.marca em { font-style: normal; color: var(--roxo); font-size: 18px; margin-left: -4px; }
+
+.botao { display: inline-block; background: #fff; color: #000; text-decoration: none; font-weight: 700; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+.botao.grande { padding: 12px 22px; font-size: 17px; }
+.botao.vazado { background: none; color: #fff; border: 2px solid #fff; padding: 10px 20px; font-size: 17px; }
+
+.chamada { padding: 36px 0 28px; }
+.chamada h1 { font-size: clamp(40px, 7vw, 72px); margin: 0; }
+.chamada h1 span { color: var(--roxo); }
+.chamada p { color: var(--cinza); margin: 8px 0 0; font-size: 20px; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+.cartao { text-decoration: none; display: block; }
+.cartao img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; display: block; }
+.cartao h3 { font-size: 24px; margin: 6px 0 0; }
+.cartao:hover h3 { text-decoration: underline; text-decoration-color: var(--roxo); }
+.cat { color: var(--cinza); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 0; display: inline-block; }
+.rasc { margin-left: 8px; font-size: 12px; background: #fff; color: #000; padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+
+.materia { max-width: 720px; margin: 0 auto; }
+.materia h1 { font-size: clamp(34px, 5.5vw, 52px); margin: 4px 0 20px; }
+.materia h2 { font-size: 30px; margin: 36px 0 8px; }
+.materia ol { padding-left: 24px; }
+.materia li { margin: 8px 0; }
+.materia li::marker { color: var(--roxo); font-weight: 700; }
+.materia strong { color: #fff; }
+.video { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; cursor: pointer; margin: 0 0 24px; background: #111; }
+.video img, .video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(0,0,0,.7); border: 3px solid #fff; display: grid; place-items: center; font-size: 30px; padding-left: 6px; }
+.video:hover .play { background: #000; }
+.fecho { border-top: 1px solid var(--linha); margin-top: 40px; padding-top: 24px; }
+.fecho p { font-size: 21px; font-weight: 700; }
+.mais { max-width: 1040px; margin: 56px auto 0; }
+.mais h2 { font-size: 30px; }
+
+.rodape { border-top: 1px solid var(--linha); color: var(--cinza); text-align: center; font-size: 14px; padding: 24px 20px 40px; }
+.rodape a { color: var(--cinza); }
+@media (max-width: 600px) { body { font-size: 17px; } .topo { padding: 12px 16px; } main { padding: 0 16px 32px; } }
