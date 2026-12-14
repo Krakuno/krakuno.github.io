@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>KRAKMAP — Mapa interativo do GTA 6 em português (Leonida)</title>
+  <meta name="description" content="Mapa interativo do GTA 6 em português: segredos, easter eggs, colecionáveis, flamingos, cartas, cofres, saltos e mais de 9 mil locais de Leonida e Vice City. Marque o que já encontrou.">
+  <meta property="og:title" content="KRAKMAP — Mapa interativo do GTA 6 em português">
+  <meta property="og:description" content="Mais de 9 mil locais de Leonida: segredos, easter eggs e colecionáveis. Feito pelo canal KRAKUNO.">
+  <meta property="og:image" content="img/compartilhar.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0B0710">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KRAKMAP">
+  <!-- Leaflet: biblioteca do mapa (grátis, código aberto) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Mapa: ocupa a tela inteira, por baixo de tudo -->
+  <div id="mapa" aria-label="Mapa de Leonida"></div>
+
+  <!-- Painel lateral de categorias -->
+  <aside id="painel" class="painel">
+    <header class="painel-topo">
+      <img src="img/logo.svg" alt="" class="logo">
+      <div>
+        <h1 class="marca" id="nome-site">KRAKMAP</h1>
+        <p class="subtitulo" id="subtitulo-site">Mapa interativo de Leonida</p>
+      </div>
+    </header>
+
+    <div class="painel-acoes">
+      <button type="button" class="btn" id="btn-mostrar-tudo">Mostrar tudo</button>
+      <button type="button" class="btn" id="btn-ocultar-tudo">Ocultar tudo</button>
+    </div>
+
+    <div class="progresso" aria-label="Seu progresso">
+      <div class="prog-linha">
+        <span><b id="prog-achados">0</b> encontrados · <b id="prog-restantes">0</b> restantes</span>
+        <span class="prog-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="prog-barra"><i id="prog-preenchido"></i></div>
+      <div class="prog-opcoes">
+        <label class="prog-opcao"><input type="checkbox" id="chk-ocultar-achados"> Ocultar encontrados</label>
+        <button type="button" class="link-fraco" id="btn-zerar-progresso">Zerar progresso</button>
+      </div>
+      <div class="prog-opcoes prog-levar">
+        <button type="button" class="link-fraco" id="btn-copiar-progresso" title="Copia um código com tudo que você marcou">Levar progresso p/ outro aparelho</button>
+        <button type="button" class="link-fraco" id="btn-colar-progresso">Colar código</button>
+      </div>
+    </div>
+
+    <div class="busca-caixa">
+      <span class="busca-lupa" aria-hidden="true">⌕</span>
+      <input type="search" id="busca" placeholder="Pesquisar local…" autocomplete="off" aria-label="Pesquisar local">
+      <button type="button" id="btn-limpar-busca" class="busca-x" aria-label="Apagar pesquisa" hidden>×</button>
+    </div>
+    <ul class="busca-resultados" id="busca-resultados" hidden></ul>
+
+    <button type="button" class="limpar-filtros" id="btn-limpar-filtros" hidden>Limpar filtros</button>
+
+    <p class="aviso-provisorio" id="aviso-provisorio" hidden>
+      Mapa e pontos <b>provisórios</b>, só para teste.
+    </p>
+
+    <div class="painel-lista" id="lista-categorias"><!-- preenchido pelo sidebar.js --></div>
+
+    <a class="canal" id="link-canal" target="_blank" rel="noopener" hidden>
+      <span class="canal-play">▶</span>
+      <span><b>Canal KRAKUNO</b><small>Segredos de GTA 6 em vídeo · se inscreve!</small></span>
+    </a>
+  </aside>
+
+  <!-- Botão de esconder/mostrar o painel -->
+  <button type="button" id="btn-painel" class="btn-painel" aria-label="Esconder painel" title="Esconder painel">
+    <span class="seta">‹</span>
+  </button>
+
+  <!-- Botões do mapa (lado direito) -->
+  <div class="controles" role="group" aria-label="Controles do mapa">
+    <button type="button" class="ctrl" id="btn-fundo" title="Mapa de dia / de noite" aria-label="Mapa de dia ou de noite">☀️</button>
+    <button type="button" class="ctrl" id="btn-tela-cheia" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+    <button type="button" class="ctrl" id="btn-zoom-mais" title="Aproximar" aria-label="Aproximar">+</button>
+    <button type="button" class="ctrl" id="btn-zoom-menos" title="Afastar" aria-label="Afastar">−</button>
+  </div>
+
+  <!-- Cartão de detalhes do marcador -->
+  <section id="detalhes" class="detalhes" hidden aria-live="polite">
+    <button type="button" class="fechar" id="btn-fechar-detalhes" aria-label="Fechar">×</button>
+    <div class="det-categoria" id="det-categoria"></div>
+    <h2 class="det-titulo" id="det-titulo"></h2>
+    <div class="det-selos" id="det-selos"></div>
+    <div class="det-midia" id="det-midia"></div>
+    <p class="det-descricao" id="det-descricao"></p>
+    <p class="det-fontes" id="det-fontes"></p>
+    <a class="btn-video" id="det-video" target="_blank" rel="noopener" hidden>▶ Ver no canal do Krakuno</a>
+    <button type="button" class="btn-encontrado" id="btn-encontrado" aria-pressed="false">Marcar como encontrado</button>
+    <button type="button" class="btn btn-compartilhar" id="btn-compartilhar">Compartilhar</button>
+    <p class="det-coord" id="det-coord"></p>
+  </section>
+
+  <!-- Dados (separados da interface) -->
+  <script src="dados/config.js"></script>
+  <script src="dados/categorias.js"></script>
+  <script src="dados/marcadores.js"></script>
+
+  <!-- Biblioteca do mapa -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Componentes -->
+  <script src="js/progresso.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // "app" no celular: guarda o site para abrir rápido e funcionar com internet fraca
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Páginas de texto do KRAKMAP (para o Google): mesma cara do mapa, leves. */
+:root { --fundo: #0B0710; --roxo: #C25BFF; --texto: #F4E9FF; --fraco: #A894C4; --borda: rgba(194, 91, 255, .28); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--roxo); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--borda); }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 2px; font-size: 22px; color: var(--texto); text-decoration: none; }
+.marca img { width: 34px; height: 34px; }
+.canal { font-weight: 700; text-decoration: none; }
+main { max-width: 760px; margin: 0 auto; padding: 20px; }
+h1 { line-height: 1.2; margin: 6px 0 14px; }
+h2 { margin-top: 28px; color: var(--roxo); }
+.cat { margin: 0; color: var(--fraco); font-size: 14px; }
+.foto { width: 100%; border-radius: 12px; border: 1px solid var(--borda); }
+.botao { display: inline-block; margin-top: 6px; padding: 10px 16px; border-radius: 10px; background: var(--roxo); color: #0B0710; font-weight: 800; text-decoration: none; }
+.lista { padding-left: 20px; columns: 2 260px; }
+.lista small, .fonte { color: var(--fraco); font-size: 13px; }
+footer { max-width: 760px; margin: 30px auto; padding: 16px 20px; border-top: 1px solid var(--borda); color: var(--fraco); font-size: 13px; }

@@ -1,0 +1,16 @@
+{
+  "name": "KRAKMAP — Mapa do GTA 6 em português",
+  "short_name": "KRAKMAP",
+  "description": "Mapa interativo de Leonida (GTA 6): segredos, colecionáveis e mais de 9 mil locais.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0710",
+  "theme_color": "#0B0710",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
