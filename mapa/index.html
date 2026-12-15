@@ -88,12 +88,45 @@
     <button type="button" class="ctrl" id="btn-zoom-menos" title="Afastar" aria-label="Afastar">−</button>
   </div>
 
+  <!-- Sugerir ponto (comunidade): o jogador marca no mapa e manda; o Krakuno aprova antes de entrar -->
+  <button type="button" class="btn-sugerir" id="btn-sugerir" title="Achou algo no jogo? Mande para o mapa">＋ Sugerir ponto</button>
+  <div class="sug-aviso" id="sug-aviso" hidden>
+    <span>📍 Clique no mapa, no lugar exato do que você achou.</span>
+    <button type="button" class="link-fraco" id="sug-cancelar-aviso">Cancelar</button>
+  </div>
+  <section class="sug-form" id="sug-form" hidden aria-label="Sugerir ponto">
+    <button type="button" class="fechar" id="sug-cancelar" aria-label="Fechar">×</button>
+    <h2>Sugerir ponto</h2>
+    <p class="sug-ajuda">Achou um segredo, easter egg ou colecionável? Mande! O Krakuno confere e, se entrar,
+      aparece no mapa com a marca <b>Comunidade</b> e o seu @.</p>
+    <p class="sug-pos" id="sug-pos"></p>
+    <label for="sug-nome">Nome do ponto</label>
+    <input id="sug-nome" maxlength="80" placeholder="Ex.: Fantasma no farol">
+    <label for="sug-categoria">Categoria</label>
+    <select id="sug-categoria"></select>
+    <label for="sug-desc">O que é e como achar</label>
+    <textarea id="sug-desc" maxlength="700" placeholder="Ex.: À meia-noite, suba no farol e olhe para o mar…"></textarea>
+    <label for="sug-link">Link do print ou vídeo (se tiver)</label>
+    <input id="sug-link" type="url" placeholder="https://youtube.com/shorts/…">
+    <label for="sug-arroba">Seu @ para o crédito (se quiser)</label>
+    <input id="sug-arroba" maxlength="40" placeholder="@seunome">
+    <label class="sug-check"><input type="checkbox" id="sug-meu"> Achei isso no jogo (ou tenho fonte com link) e não copiei de outro mapa.</label>
+    <p class="sug-erro" id="sug-erro" role="alert"></p>
+    <button type="button" class="btn-encontrado" id="sug-enviar">Enviar pelo GitHub</button>
+    <p class="sug-ajuda">Abre o GitHub com tudo preenchido: é só apertar <b>Create</b> (precisa de conta grátis no
+      GitHub). A sugestão fica pública lá.
+      <button type="button" class="link-fraco" id="sug-copiar">Sem conta? Copiar o texto</button> e mandar no
+      direct do @krakuno.</p>
+    <p class="sug-ok" id="sug-ok" hidden>Valeu! 🐊 Assim que o Krakuno conferir, o ponto aparece no mapa.</p>
+  </section>
+
   <!-- Cartão de detalhes do marcador -->
   <section id="detalhes" class="detalhes" hidden aria-live="polite">
     <button type="button" class="fechar" id="btn-fechar-detalhes" aria-label="Fechar">×</button>
     <div class="det-categoria" id="det-categoria"></div>
     <h2 class="det-titulo" id="det-titulo"></h2>
     <div class="det-selos" id="det-selos"></div>
+    <p class="det-credito" id="det-credito" hidden></p>
     <div class="det-midia" id="det-midia"></div>
     <p class="det-descricao" id="det-descricao"></p>
     <p class="det-fontes" id="det-fontes"></p>
@@ -118,6 +151,7 @@
   <script src="js/detalhes.js"></script>
   <script src="js/busca.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/sugerir.js"></script>
   <script>
     // "app" no celular: guarda o site para abrir rápido e funcionar com internet fraca
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");

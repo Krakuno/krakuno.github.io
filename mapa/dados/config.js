@@ -7,6 +7,8 @@ KM.config = {
   subtitulo: "Mapa interativo de Leonida",
   canal: "https://www.youtube.com/@KRAKUNO",   // botão do canal no painel e "assistir no canal" nos pontos
   site: "https://krakuno.github.io/mapa/",   // endereço público do mapa (conta única com o Blog do Krakuno)
+  // "Sugerir ponto": a sugestão vira uma Issue neste repositório do GitHub; a página de aprovação lê de lá
+  sugestoes: { repo: "krakuno/krakuno.github.io" },
   mapa: {
     // cópia própria do mapa aberto (ferramentas/copia_mapa_aberto.py): noite e dia
     fundos: { noite: "mapa/noite/{z}/{z},{y},{x}.webp", dia: "mapa/dia/{z}/{z},{y},{x}.webp" },

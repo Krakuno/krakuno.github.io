@@ -41,9 +41,15 @@
       s.className = "selo " + (classe || ""); s.textContent = txt; selos.appendChild(s);
     };
     if (m.regiao) selo("📍 " + m.regiao);
-    if (m.krakuno) selo("🐊 Achado do Krakuno", "selo-krakuno");
+    if (m.comunidade) selo("👥 Comunidade", "selo-comunidade");
+    else if (m.krakuno) selo("🐊 Achado do Krakuno", "selo-krakuno");
     if (m.confianca === "nao_confirmado") selo("⚠️ Não confirmado", "selo-aviso");
-    else if (m.confianca === "comunidade") selo("Achado da comunidade", "selo-fraco");
+    else if (m.confianca === "comunidade") selo("Achado da comunidade (mapa aberto)", "selo-fraco");
+    // crédito de quem mandou (pontos aprovados do "Sugerir ponto")
+    const credito = el("det-credito");
+    credito.hidden = !m.comunidade;
+    if (m.comunidade) credito.textContent = m.comunidade.por
+      ? `Enviado por @${m.comunidade.por} · conferido pelo Krakuno` : "Enviado pela comunidade · conferido pelo Krakuno";
 
     // foto do local + vídeo do canal (campo midia com link do YouTube)
     const midia = el("det-midia");
@@ -84,6 +90,8 @@
     const ytLink = m.midia && m.midia.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     btnVideo.hidden = !ytLink;
     if (ytLink) btnVideo.href = `https://www.youtube.com/watch?v=${ytLink[1]}`;
+    // vídeo mandado pela comunidade é de quem achou, não do canal: o botão diz isso
+    btnVideo.textContent = m.comunidade ? "▶ Ver o vídeo de quem achou" : "▶ Ver no canal do Krakuno";
 
     el("detalhes").hidden = false;
   }
