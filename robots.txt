@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://krakuno.github.io/sitemap.xml
+Sitemap: https://krakuno.github.io/mapa/sitemap.xml
