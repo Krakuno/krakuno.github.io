@@ -324,7 +324,7 @@ body:not(.painel-fechado) .btn-sugerir { left: calc(50% + var(--largura-painel) 
 .det-credito { margin: 0 0 8px; font-size: 13px; color: #7CF0B0; }
 .det-credito[hidden] { display: none; }
 @media (max-width: 760px) {
-  body:not(.painel-fechado) .btn-sugerir { left: 50%; }
+  body:not(.painel-fechado) .btn-sugerir { display: none; } /* 22/12: cobria o botão do canal com o menu aberto */
   .btn-sugerir { bottom: calc(var(--margem) + 8px); }
   .sug-form { left: var(--margem); right: var(--margem); width: auto; top: auto; bottom: var(--margem); max-height: 75vh; }
   .sug-aviso { width: calc(100vw - 2 * var(--margem)); justify-content: space-between; border-radius: var(--raio); }
